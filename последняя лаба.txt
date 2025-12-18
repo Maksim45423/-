@@ -1,0 +1,159 @@
+import 'package:flutter/material.dart';
+
+void main(List<String> args) {
+  runApp(MaterialApp(home: MyWidget()));
+}
+
+class MyWidget extends StatefulWidget {
+  const MyWidget({super.key});
+
+  @override
+  State<MyWidget> createState() => _MyWidgetState();
+}
+
+class _MyWidgetState extends State<MyWidget> {
+  final List<String> people = [
+    'Раки с бакинскими помидорами и жареными огурцами',
+    'Салат каппон-магро',
+    'Шарлотка с майонезом',
+    'Пирог с рыбой старгейзи',
+    'Мраморные яйца',
+  ];
+
+  final Map<String, String> descriptions = {
+    'Раки с бакинскими помидорами и жареными огурцами':
+        'Раки - 400г \n Бакинские помидоры - 300г \n Огурцы - 200г \n Белый лук - 50г \n  \n  \n  \n ',
+    'Салат каппон-магро':
+        'Тунец - 200г \n Картофель - 300г \n Морковь - 150г \n Яйца - 3 шт \n Майонез - 100г',
+    'Шарлотка с майонезом':
+        'Яйца - 4 шт \n Мука - 200г \n Сахар - 150г \n Майонез - 100г \n Яблоки - 3 шт',
+    'Пирог с рыбой старгейзи':
+        'Рыба - 500г \n Тесто слоеное - 500г \n Лук - 2 шт \n Сметана - 200г',
+    'Мраморные яйца':
+        'Яйца - 10 шт \n Чай черный - 3 ст.л. \n Соевый соус - 100мл \n Специи - по вкусу',
+  };
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text('Рецепты'),
+        actions: [
+          ElevatedButton(
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => MyWidget2()),
+              );
+            },
+            child: const Text('Добавить рецепт'),
+          ),
+        ],
+      ),
+      body: ListView.builder(
+        itemCount: people.length,
+        itemBuilder: (context, index) {
+          return ListTile(
+            leading: Text("рецепт"),
+            title: Text(people[index]),
+            trailing: Icon(Icons.arrow_forward_ios),
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => DetailScreen(
+                    name: people[index],
+                    description: descriptions[people[index]] ?? 'Нет описания',
+                  ),
+                ),
+              );
+            },
+          );
+        },
+      ),
+    );
+  }
+}
+
+class DetailScreen extends StatelessWidget {
+  final String name;
+  final String description;
+
+  const DetailScreen({
+    super.key,
+    required this.name,
+    required this.description,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text('полный рецепт')),
+      body: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(name),
+          Row(children: [Text("Рецепт:")]),
+          SizedBox(height: 10),
+          Text(description),
+        ],
+      ),
+    );
+  }
+}
+
+class MyWidget2 extends StatefulWidget {
+  const MyWidget2({super.key});
+
+  @override
+  State<MyWidget2> createState() => _AddRecipeScreenState();
+}
+
+class _AddRecipeScreenState extends State<MyWidget2> {
+  final contriller = TextEditingController();
+  bool? switchValue = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        actions: [
+          ElevatedButton(
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => MyWidget()),
+              );
+            },
+            child: Text('Назад'),
+          ),
+        ],
+      ),
+      body: Column(
+        children: [
+          TextField(
+            decoration: InputDecoration(
+              border: OutlineInputBorder(),
+              hintText: 'Введите рецепт',
+            ),
+          ),
+          SizedBox(height: 10),
+          TextField(
+            decoration: InputDecoration(
+              border: OutlineInputBorder(),
+              hintText: 'Введите ингредиенты рецепта',
+            ),
+          ),
+          SizedBox(height: 20),
+          ElevatedButton(
+            onPressed: () {
+              Navigator.pop(context,
+	      switchValue);
+            },
+            child: const Text('Сохранить'),
+          ),
+        ],
+      ),
+    );
+  }
+}
